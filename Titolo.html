@@ -1,0 +1,151 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape Room: Il Destino dell'Anello</title>
+    <style>
+        /* Reset e Font di base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0c0908;
+            color: #f4edd1;
+            font-family: 'Georgia', serif;
+            min-height: 100vh;
+            padding: 20px;
+            /* IMMAGINE DI SFONDO (Mappa o territorio scuro/antico) */
+            background-image: linear-gradient(to bottom, rgba(5, 5, 5, 0.85), rgba(12, 9, 8, 0.92)), url('images/titolo.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            /* Gestione layout verticale centrato */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Titolo abbassato e bilanciato rispetto al rettangolo */
+        .main-title {
+            text-align: center;
+            font-size: 3.5rem;
+            color: #d48f38;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+            text-shadow: 0px 0px 15px rgba(212, 143, 56, 0.5), 3px 3px 6px #000;
+        }
+
+        /* Contenitore rettangolare ampio e centrato */
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 1050px;
+            padding: 50px 60px;
+            border: 2px solid #8a7355;
+            background-color: rgba(12, 9, 8, 0.93);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 143, 56, 0.1);
+            border-radius: 8px;
+            position: relative;
+            margin-bottom: 60px;
+        }
+
+            /* Effetto alone luminoso spettrale/ardente attorno al rettangolo */
+            .container::before {
+                content: '';
+                position: absolute;
+                top: -3px;
+                left: -3px;
+                right: -3px;
+                bottom: -3px;
+                border-radius: 10px;
+                background: linear-gradient(45deg, #9e2a2b, #d48f38, #ff4500);
+                filter: blur(10px);
+                opacity: 0.35;
+                z-index: -1;
+            }
+
+        /* Testo narrativo */
+        .intro-text {
+            font-size: 1.25rem;
+            line-height: 2;
+            margin-bottom: 45px;
+            color: #c9bda3;
+            text-align: center;
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        /* La poesia dell'Anello */
+        .ring-inscription {
+            font-style: italic;
+            color: #ff4500; /* Rosso brace */
+            font-size: 1.4rem;
+            margin: 25px 0;
+            display: block;
+            text-shadow: 0 0 10px rgba(255, 69, 0, 0.6), 1px 1px 2px #000;
+            line-height: 1.6;
+            letter-spacing: 1px;
+        }
+
+        .highlight {
+            color: #d48f38;
+            font-weight: bold;
+        }
+
+        /* Pulsante d'azione */
+        .btn-start {
+            display: inline-block;
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #fff;
+            background-color: #9e2a2b;
+            border: 2px solid #d48f38;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+            letter-spacing: 2px;
+        }
+
+            .btn-start:hover {
+                background-color: #d48f38;
+                color: #0c0908;
+                box-shadow: 0 0 25px rgba(212, 143, 56, 0.7);
+                transform: scale(1.05);
+            }
+    </style>
+</head>
+<body>
+
+    <!-- Titolo posizionato correttamente nel flusso verticale -->
+    <h1 class="main-title">Il Destino della Terra di Mezzo</h1>
+
+    <!-- Box rettangolare ampio -->
+    <div class="container">
+
+        <div class="intro-text">
+            <p>Il crepuscolo sta calando sul mondo degli Uomini e i fuochi di Mordor tornano a divampare. Un potere antico e spietato reclama la sua eredità, inciso a fuoco sul metallo dorato:</p>
+
+            <span class="ring-inscription">
+                "Un Anello per domarli, Un Anello per trovarli,<br>
+                Un Anello per ghermirli e nel buio incatenarli."
+            </span>
+
+            <p>La Compagnia è frammentata, e l'ultima speranza di salvezza è rimasta nelle vostre mani. Siete stati radunati per compiere un'impresa oltre ogni limite: violare il santuario dell'Oscuro Signore e distruggere l'artefatto prima che il suo legame diventi indissolubile. Il tempo stringe, le ombre si muovono e avete solo <span class="highlight">60 minuti</span> prima che il male trionfi per sempre.</p>
+        </div>
+
+        <!-- Collegamento alla pagina di selezione personaggi creata in precedenza -->
+        <a href="selezione.html" class="btn-start">Accetta la Missione</a>
+
+    </div>
+
+</body>
+</html>

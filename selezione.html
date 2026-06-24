@@ -1,0 +1,531 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scegli il tuo Eroe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0c0d12;
+            color: #fff;
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            background-image: linear-gradient(to top, rgba(12, 13, 18, 0.95) 0%, rgba(12, 13, 18, 0.7) 50%, rgba(12, 13, 18, 0.95) 100%), url('images/compagnia.png'); /* Pescaggio coerente con la prima pagina */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            overflow: hidden;
+        }
+
+        .title-container {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+            .title-container h1 {
+                font-size: 3rem;
+                color: #fff;
+                text-transform: uppercase;
+                letter-spacing: 3px;
+                text-shadow: 0 0 15px rgba(223, 177, 91, 0.4), 4px 4px 0px #000;
+            }
+
+        /* STRUTTURA LAYOUT */
+        .game-container {
+            display: flex;
+            width: 100%;
+            max-width: 1250px;
+            gap: 40px;
+            align-items: center;
+            justify-content: center;
+            margin: auto;
+        }
+
+        /* BOX ANTEPRIMA GRANDE (A SINISTRA) */
+        .preview-box {
+            width: 320px;
+            height: 460px;
+            background: rgba(10, 10, 15, 0.9);
+            border: 4px solid #3a3f50;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            transition: border-color 0.3s;
+        }
+
+        .preview-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center 20%;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.2s ease-in-out;
+        }
+
+        .preview-placeholder {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #3a3f50;
+            font-size: 5rem;
+            z-index: 0;
+        }
+
+        .preview-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(to top, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%);
+            z-index: 2;
+        }
+
+        .preview-details {
+            z-index: 3;
+            padding: 25px;
+            text-align: left;
+        }
+
+        .preview-role {
+            font-size: 1.1rem;
+            color: #dfb15b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+            text-shadow: 2px 2px 2px #000;
+        }
+
+        .preview-name {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 0px #000;
+        }
+
+        /* GRIGLIA SELEZIONE CENTRATA */
+        .character-menu {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            width: 750px;
+        }
+
+        /* Slot Base Personaggio */
+        .char-slot {
+            background: rgba(15, 15, 20, 0.85);
+            border: 4px solid #3a3f50;
+            height: 220px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+            border-radius: 4px;
+        }
+
+        .char-photo {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center 20%;
+            z-index: 1;
+        }
+
+        /* BORDO GIALLO FISSO */
+        .char-slot.focused, .char-slot:hover {
+            border-color: #dfb15b !important;
+            box-shadow: 0 0 20px rgba(223, 177, 91, 0.6) !important;
+            transform: scale(1.04);
+            outline: none;
+            z-index: 5;
+        }
+
+        /* SELEZIONATO PER ASSEGNAZIONE */
+        .char-slot.active-select {
+            border-color: #00bcff !important;
+            box-shadow: 0 0 20px #00bcff !important;
+        }
+
+        /* ASSEGNATO DEFINITIVO */
+        .char-slot.assigned {
+            border-color: #ff4500 !important;
+            box-shadow: 0 0 15px rgba(255, 69, 0, 0.5);
+        }
+
+        .char-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 20%, rgba(0,0,0,0) 100%);
+            z-index: 2;
+        }
+
+        .char-name {
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 2px 2px 0px #000;
+            z-index: 3;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .char-role {
+            font-size: 0.8rem;
+            color: #dfb15b;
+            text-transform: uppercase;
+            z-index: 3;
+            margin-bottom: 2px;
+        }
+
+        .faction-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff4500;
+            color: #fff;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            box-shadow: 2px 2px 0px #000;
+            z-index: 4;
+            display: none;
+        }
+
+        /* PANNELLO FAZIONI PIÙ PICCOLO, COMPATTO E ALZATO */
+        .faction-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            max-width: 750px; /* Allineato perfettamente alla larghezza della griglia */
+            background: rgba(10, 10, 15, 0.95);
+            border: 2px solid #00bcff;
+            padding: 8px 20px; /* Molto più sottile */
+            border-radius: 6px;
+            box-shadow: 0 5px 20px rgba(0, 188, 255, 0.15);
+            margin: -10px auto 15px; /* Alzato avvicinandolo alla griglia */
+
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.25s ease-in-out;
+        }
+
+            .faction-panel.show {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+            .faction-panel h2 {
+                font-size: 1rem; /* Ridotto */
+                color: #dfb15b;
+                text-transform: uppercase;
+                margin-right: 8px;
+                text-shadow: 2px 2px 0px #000;
+            }
+
+        .faction-btn {
+            background: #1c1e24;
+            border: 2px solid #3a3f50;
+            color: #fff;
+            padding: 6px 20px; /* Bottoni più piccoli */
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Impact', sans-serif;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 0px #000;
+        }
+
+            .faction-btn:hover {
+                background: #dfb15b;
+                color: #000;
+                border-color: #fff;
+            }
+
+        /* Pulsante di Conferma */
+        .btn-confirm {
+            display: inline-block;
+            padding: 16px 60px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            color: #000;
+            background-color: #dfb15b;
+            border: 4px solid #fff;
+            text-decoration: none;
+            box-shadow: 4px 4px 0px #000, 0 0 20px rgba(223, 177, 91, 0.4);
+            transition: all 0.2s;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+            .btn-confirm:hover, .btn-confirm.focused {
+                background-color: #ff4500;
+                color: #fff;
+                box-shadow: 6px 6px 0px #000;
+                transform: translateY(-3px);
+                outline: none;
+            }
+    </style>
+</head>
+<body>
+
+    <div class="title-container">
+        <h1>Assegna le Squadre</h1>
+    </div>
+
+    <div class="game-container">
+
+        <!-- BOX ANTEPRIMA GRANDE -->
+        <div class="preview-box" id="previewBox">
+            <div class="preview-placeholder">?</div>
+            <div class="preview-img" id="previewImg"></div>
+            <div class="preview-overlay"></div>
+            <div class="preview-details">
+                <div class="preview-role" id="previewRole">Seleziona</div>
+                <div class="preview-name" id="previewName">Un Eroe</div>
+            </div>
+        </div>
+
+        <!-- GRIGLIA ANIMATORI (PNG AGGIORNATI) -->
+        <div class="character-menu">
+
+            <div class="char-slot" data-index="0" data-role="Aragorn" data-name="Alice" onclick="clickSlot(this)" onmouseenter="mouseFocus(0)" onmouseleave="mouseLeave(0)">
+                <div class="faction-badge"></div>
+                <div class="char-photo" style="background-image: url('images/alice.png');"></div>
+                <div class="char-overlay"></div>
+                <div class="char-role">Aragorn</div>
+                <div class="char-name">Alice</div>
+            </div>
+
+            <div class="char-slot" data-index="1" data-role="Legolas" data-name="Viola" onclick="clickSlot(this)" onmouseenter="mouseFocus(1)" onmouseleave="mouseLeave(1)">
+                <div class="faction-badge"></div>
+                <div class="char-photo" style="background-image: url('images/viola.png');"></div>
+                <div class="char-overlay"></div>
+                <div class="char-role">Legolas</div>
+                <div class="char-name">Viola</div>
+            </div>
+
+            <div class="char-slot" data-index="2" data-role="Gimli" data-name="DonFra" onclick="clickSlot(this)" onmouseenter="mouseFocus(2)" onmouseleave="mouseLeave(2)">
+                <div class="faction-badge"></div>
+                <div class="char-photo" style="background-image: url('images/donfra.png');"></div>
+                <div class="char-overlay"></div>
+                <div class="char-role">Gimli</div>
+                <div class="char-name">DonFra</div>
+            </div>
+
+            <div class="char-slot" data-index="3" data-role="Frodo" data-name="Davide" onclick="clickSlot(this)" onmouseenter="mouseFocus(3)" onmouseleave="mouseLeave(3)">
+                <div class="faction-badge"></div>
+                <div class="char-photo" style="background-image: url('images/davide.png');"></div>
+                <div class="char-overlay"></div>
+                <div class="char-role">Frodo</div>
+                <div class="char-name">Davide</div>
+            </div>
+
+            <div class="char-slot" data-index="4" data-role="Boromir" data-name="Fabio" onclick="clickSlot(this)" onmouseenter="mouseFocus(4)" onmouseleave="mouseLeave(4)">
+                <div class="faction-badge"></div>
+                <div class="char-photo" style="background-image: url('images/fabio.png');"></div>
+                <div class="char-overlay"></div>
+                <div class="char-role">Boromir</div>
+                <div class="char-name">Fabio</div>
+            </div>
+
+            <div class="char-slot" data-index="5" data-role="Gandalf" data-name="Agnese" onclick="clickSlot(this)" onmouseenter="mouseFocus(5)" onmouseleave="mouseLeave(5)">
+                <div class="faction-badge"></div>
+                <div class="char-photo" style="background-image: url('images/agnese.png');"></div>
+                <div class="char-overlay"></div>
+                <div class="char-role">Gandalf</div>
+                <div class="char-name">Agnese</div>
+            </div>
+
+            <div class="char-slot" data-index="6" data-role="Saruman" data-name="Ludo" onclick="clickSlot(this)" onmouseenter="mouseFocus(6)" onmouseleave="mouseLeave(6)">
+                <div class="faction-badge"></div>
+                <div class="char-photo" style="background-image: url('images/ludo.png');"></div>
+                <div class="char-overlay"></div>
+                <div class="char-role">Saruman</div>
+                <div class="char-name">Ludo</div>
+            </div>
+
+            <div class="char-slot" data-index="7" data-role="Sam" data-name="Anna" onclick="clickSlot(this)" onmouseenter="mouseFocus(7)" onmouseleave="mouseLeave(7)">
+                <div class="faction-badge"></div>
+                <div class="char-photo" style="background-image: url('images/anna.png');"></div>
+                <div class="char-overlay"></div>
+                <div class="char-role">Sam</div>
+                <div class="char-name">Anna</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PANNELLO FAZIONI RIBASSATO E PICCOLO -->
+    <div class="faction-panel" id="factionMenu">
+        <h2>Fazione:</h2>
+        <button class="faction-btn" onclick="assignFaction('Uomini')">Uomini</button>
+        <button class="faction-btn" onclick="assignFaction('Elfi')">Elfi</button>
+        <button class="faction-btn" onclick="assignFaction('Nani')">Nani</button>
+        <button class="faction-btn" onclick="assignFaction('Hobbit')">Hobbit</button>
+    </div>
+
+    <a href="intro-stanza1.html" class="btn-confirm" id="confirm-btn">Conferma Squadra</a>
+
+    <!-- FIX LOGICA DI ESTRAZIONE IMMAGINE -->
+    <script>
+        const slots = document.querySelectorAll('.char-slot');
+        const confirmBtn = document.getElementById('confirm-btn');
+        const factionMenu = document.getElementById('factionMenu');
+
+        const previewImg = document.getElementById('previewImg');
+        const previewRole = document.getElementById('previewRole');
+        const previewName = document.getElementById('previewName');
+
+        let currentIndex = -1;
+        let activeSelectedSlot = null;
+        let onConfirmButton = false;
+        let usedKeyboard = false;
+
+        // Rileva l'immagine di sfondo effettiva calcolata dal browser
+        function updateLargePreview(element) {
+            if (element) {
+                const photoDiv = element.querySelector('.char-photo');
+                const computedStyle = window.getComputedStyle(photoDiv);
+                previewImg.style.backgroundImage = computedStyle.backgroundImage;
+                previewImg.style.opacity = "1";
+                previewRole.innerText = element.getAttribute('data-role');
+                previewName.innerText = element.getAttribute('data-name');
+            } else {
+                previewImg.style.opacity = "0";
+                previewRole.innerText = "Seleziona";
+                previewName.innerText = "Un Eroe";
+            }
+        }
+
+        function mouseFocus(index) {
+            if (onConfirmButton) {
+                confirmBtn.classList.remove('focused');
+                onConfirmButton = false;
+            }
+            if (currentIndex !== -1 && slots[currentIndex]) {
+                slots[currentIndex].classList.remove('focused');
+            }
+            currentIndex = index;
+            slots[currentIndex].classList.add('focused');
+            usedKeyboard = false;
+
+            updateLargePreview(slots[currentIndex]);
+        }
+
+        function mouseLeave(index) {
+            if (!usedKeyboard && currentIndex === index) {
+                slots[currentIndex].classList.remove('focused');
+                currentIndex = -1;
+                if (!activeSelectedSlot) updateLargePreview(null);
+                else updateLargePreview(activeSelectedSlot);
+            }
+        }
+
+        function clickSlot(element) {
+            if (activeSelectedSlot) {
+                activeSelectedSlot.classList.remove('active-select');
+            }
+
+            activeSelectedSlot = element;
+            element.classList.add('active-select');
+            updateLargePreview(element);
+
+            factionMenu.classList.add('show');
+        }
+
+        function assignFaction(factionName) {
+            if (activeSelectedSlot) {
+                const badge = activeSelectedSlot.querySelector('.faction-badge');
+                badge.innerText = factionName;
+                badge.style.display = 'block';
+
+                activeSelectedSlot.classList.remove('active-select');
+                activeSelectedSlot.classList.add('assigned');
+                activeSelectedSlot = null;
+
+                factionMenu.classList.remove('show');
+            }
+        }
+
+        // TASTIERA
+        document.addEventListener('keydown', function (e) {
+            usedKeyboard = true;
+
+            if (currentIndex !== -1 && slots[currentIndex]) {
+                slots[currentIndex].classList.remove('focused');
+            }
+            confirmBtn.classList.remove('focused');
+
+            if (e.key === 'ArrowRight') {
+                onConfirmButton = false;
+                if (currentIndex < slots.length - 1) currentIndex++;
+            }
+            else if (e.key === 'ArrowLeft') {
+                onConfirmButton = false;
+                if (currentIndex > 0) currentIndex--;
+                else if (currentIndex === -1) currentIndex = 0;
+            }
+            else if (e.key === 'ArrowDown') {
+                if (currentIndex === -1) currentIndex = 0;
+                else if (currentIndex >= 0 && currentIndex <= 3) currentIndex += 4;
+                else onConfirmButton = true;
+            }
+            else if (e.key === 'ArrowUp') {
+                if (onConfirmButton) onConfirmButton = false;
+                else if (currentIndex >= 4 && currentIndex <= 7) currentIndex -= 4;
+            }
+            else if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                if (onConfirmButton) {
+                    confirmBtn.click();
+                } else if (currentIndex !== -1) {
+                    clickSlot(slots[currentIndex]);
+                }
+            }
+
+            if (onConfirmButton) {
+                confirmBtn.classList.add('focused');
+            } else if (currentIndex !== -1) {
+                slots[currentIndex].classList.add('focused');
+                updateLargePreview(slots[currentIndex]);
+            }
+        });
+    </script>
+
+</body>
+</html>
