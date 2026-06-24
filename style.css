@@ -1,161 +1,404 @@
-body {
-    background-color: #0d0d0d;
-    color: #e5c07b;
-    font-family: 'Cinzel', serif;
+/* =========================================
+   STILI GENERALI
+========================================= */
+* {
     margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   PAGINA 1: INTRODUZIONE
+========================================= */
+.body-intro {
+    background-color: #0c0908;
+    color: #f4edd1;
+    font-family: 'Georgia', serif;
+    min-height: 100vh;
+    padding: 20px;
+    background-image: linear-gradient(to bottom, rgba(5, 5, 5, 0.85), rgba(12, 9, 8, 0.92)), url('images/titolo.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-title {
+    text-align: center;
+    font-size: 3.5rem;
+    color: #d48f38;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    text-shadow: 0px 0px 15px rgba(212, 143, 56, 0.5), 3px 3px 6px #000;
+}
+
+.intro-container {
+    text-align: center;
+    width: 100%;
+    max-width: 1050px;
+    padding: 50px 60px;
+    border: 2px solid #8a7355;
+    background-color: rgba(12, 9, 8, 0.93);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 143, 56, 0.1);
+    border-radius: 8px;
+    position: relative;
+    margin-bottom: 60px;
+}
+
+.intro-container::before {
+    content: '';
+    position: absolute;
+    top: -3px; left: -3px; right: -3px; bottom: -3px;
+    border-radius: 10px;
+    background: linear-gradient(45deg, #9e2a2b, #d48f38, #ff4500);
+    filter: blur(10px);
+    opacity: 0.35;
+    z-index: -1;
+}
+
+.intro-text {
+    font-size: 1.25rem;
+    line-height: 2;
+    margin-bottom: 45px;
+    color: #c9bda3;
+    text-align: center;
+    text-shadow: 1px 1px 2px #000;
+}
+
+.ring-inscription {
+    font-style: italic;
+    color: #ff4500;
+    font-size: 1.4rem;
+    margin: 25px 0;
+    display: block;
+    text-shadow: 0 0 10px rgba(255, 69, 0, 0.6), 1px 1px 2px #000;
+    line-height: 1.6;
+    letter-spacing: 1px;
+}
+
+.highlight { color: #d48f38; font-weight: bold; }
+
+.btn-start {
+    display: inline-block;
+    padding: 18px 50px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #fff;
+    background-color: #9e2a2b;
+    border: 2px solid #d48f38;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.4s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+    letter-spacing: 2px;
+}
+.btn-start:hover {
+    background-color: #d48f38;
+    color: #0c0908;
+    box-shadow: 0 0 25px rgba(212, 143, 56, 0.7);
+    transform: scale(1.05);
+}
+
+/* =========================================
+   PAGINA 2: SELEZIONE EROI
+========================================= */
+.body-selezione {
+    background-color: #0c0d12;
+    color: #fff;
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    background-image: linear-gradient(to top, rgba(12, 13, 18, 0.95) 0%, rgba(12, 13, 18, 0.7) 50%, rgba(12, 13, 18, 0.95) 100%), url('images/compagnia.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    overflow: hidden;
+}
+
+.title-container { text-align: center; margin-bottom: 5px; }
+.title-container h1 {
+    font-size: 3rem; color: #fff; text-transform: uppercase;
+    letter-spacing: 3px; text-shadow: 0 0 15px rgba(223, 177, 91, 0.4), 4px 4px 0px #000;
+}
+
+.game-container {
+    display: flex; width: 100%; max-width: 1250px;
+    gap: 40px; align-items: center; justify-content: center; margin: auto;
+}
+
+.preview-box {
+    width: 320px; height: 460px; background: rgba(10, 10, 15, 0.9);
+    border: 4px solid #3a3f50; border-radius: 8px; position: relative;
+    overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.9);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    transition: border-color 0.3s;
+}
+
+.preview-img {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover; background-position: center 20%;
+    z-index: 1; opacity: 0; transition: opacity 0.2s ease-in-out;
+}
+
+.preview-placeholder {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    color: #3a3f50; font-size: 5rem; z-index: 0;
+}
+
+.preview-overlay {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 60%;
+    background: linear-gradient(to top, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%); z-index: 2;
+}
+
+.preview-details { z-index: 3; padding: 25px; text-align: left; }
+.preview-role { font-size: 1.1rem; color: #dfb15b; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; text-shadow: 2px 2px 2px #000; }
+.preview-name { font-size: 2.2rem; text-transform: uppercase; text-shadow: 3px 3px 0px #000; }
+
+.character-menu {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; width: 750px;
+}
+
+.char-slot {
+    background: rgba(15, 15, 20, 0.85); border: 4px solid #3a3f50;
+    height: 220px; display: flex; flex-direction: column; align-items: center;
+    justify-content: flex-end; cursor: pointer; transition: all 0.2s ease-in-out;
+    position: relative; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.8); border-radius: 4px;
+}
+
+.char-photo {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover; background-position: center 20%; z-index: 1;
+}
+
+.char-slot.focused, .char-slot:hover { border-color: #dfb15b !important; box-shadow: 0 0 20px rgba(223, 177, 91, 0.6) !important; transform: scale(1.04); outline: none; z-index: 5; }
+.char-slot.active-select { border-color: #00bcff !important; box-shadow: 0 0 20px #00bcff !important; }
+.char-slot.assigned { border-color: #ff4500 !important; box-shadow: 0 0 15px rgba(255, 69, 0, 0.5); }
+
+.char-overlay {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 50%;
+    background: linear-gradient(to top, rgba(0,0,0,0.95) 20%, rgba(0,0,0,0) 100%); z-index: 2;
+}
+
+.char-name { font-size: 1.3rem; text-transform: uppercase; color: #fff; text-shadow: 2px 2px 0px #000; z-index: 3; margin-bottom: 12px; text-align: center; }
+.char-role { font-size: 0.8rem; color: #dfb15b; text-transform: uppercase; z-index: 3; margin-bottom: 2px; }
+
+.faction-badge {
+    position: absolute; top: 10px; right: 10px; background: #ff4500; color: #fff;
+    padding: 4px 10px; font-size: 0.8rem; text-transform: uppercase; box-shadow: 2px 2px 0px #000; z-index: 4; display: none;
+}
+
+.faction-panel {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    width: 100%; max-width: 750px; background: rgba(10, 10, 15, 0.95);
+    border: 2px solid #00bcff; padding: 8px 20px; border-radius: 6px;
+    box-shadow: 0 5px 20px rgba(0, 188, 255, 0.15); margin: -10px auto 15px;
+    opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.25s ease-in-out;
+}
+.faction-panel.show { opacity: 1; visibility: visible; transform: translateY(0); }
+.faction-panel h2 { font-size: 1rem; color: #dfb15b; text-transform: uppercase; margin-right: 8px; text-shadow: 2px 2px 0px #000; }
+
+.faction-btn {
+    background: #1c1e24; border: 2px solid #3a3f50; color: #fff; padding: 6px 20px;
+    font-size: 0.95rem; text-transform: uppercase; cursor: pointer; transition: all 0.2s; font-family: 'Impact', sans-serif; letter-spacing: 1px; text-shadow: 1px 1px 0px #000;
+}
+.faction-btn:hover { background: #dfb15b; color: #000; border-color: #fff; }
+
+.btn-confirm {
+    display: inline-block; padding: 16px 60px; font-size: 1.5rem; text-transform: uppercase; color: #000; background-color: #dfb15b; border: 4px solid #fff; text-decoration: none; box-shadow: 4px 4px 0px #000, 0 0 20px rgba(223, 177, 91, 0.4); transition: all 0.2s; letter-spacing: 2px; margin-bottom: 10px;
+}
+.btn-confirm:hover, .btn-confirm.focused { background-color: #ff4500; color: #fff; box-shadow: 6px 6px 0px #000; transform: translateY(-3px); outline: none; }
+/* =========================================
+   PAGINA 3: STORY TIME (PROLOGO)
+========================================= */
+.body-storia {
+    background-color: #050505;
+    color: #f4edd1;
+    font-family: 'Georgia', serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    /* Sfondo nero/grigio molto scuro per far risaltare il testo */
+    background-image: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+}
+
+.story-wrapper {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+    padding: 40px;
+}
+
+.typewriter-text {
+    font-size: 1.6rem;
+    line-height: 1.8;
+    color: #c9bda3;
+    text-align: left;
+    min-height: 300px; /* Mantiene lo spazio per evitare che il bottone salti */
+    margin: 40px auto;
+    text-shadow: 1px 1px 2px #000;
+}
+
+.hidden-fade {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 2s ease-in;
+}
+
+.show-fade {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Evidenziare parole chiave nel testo scritto dalla macchina */
+.type-highlight {
+    color: #d48f38;
+    font-weight: bold;
+}
+/* =========================================
+   PAGINA 4: VISUAL NOVEL (DIALOGHI)
+========================================= */
+.body-dialogo {
+    background-color: #050505;
+    background-image: linear-gradient(to bottom, rgba(10, 10, 15, 0.7), rgba(0, 0, 0, 0.9)), url('images/sfondo-moria.png');
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    margin: 0;
+    height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    text-align: center;
+    font-family: 'Georgia', serif;
 }
 
-#game-container {
-    background: radial-gradient(circle, #1a1a1a 0%, #000000 100%);
-    padding: 40px;
-    border: 2px solid #e5c07b;
-    border-radius: 15px;
-    max-width: 900px;
-    width: 95%;
-    box-shadow: 0 0 30px rgba(229, 192, 123, 0.2);
+.vn-scene {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    height: 100vh;
 }
 
-h1 {
-    font-size: 2.8em;
-    margin-bottom: 15px;
-    color: #ffaa00;
-    text-shadow: 2px 2px 5px #000;
+/* Personaggi: Spostamento e Sparizione */
+.vn-char {
+    position: absolute;
+    bottom: 10%;
+    width: 450px;
+    height: 650px;
+    transition: all 0.5s ease-in-out;
+    z-index: 5;
 }
 
-.story {
-    font-size: 1.2em;
-    line-height: 1.7;
-    margin-bottom: 25px;
-    color: #cccccc;
+.vn-char.left { left: 5%; }
+.vn-char.right { right: 5%; }
+
+.char-img {
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: bottom center;
+    filter: drop-shadow(0 0 20px rgba(0,0,0,0.8));
 }
 
-/* Griglia per la selezione personaggi */
-.character-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-    margin-bottom: 20px;
+/* Quando parlano */
+.vn-char.active {
+    transform: translateX(0) scale(1.05);
+    opacity: 1;
 }
 
-.char-card {
-    border: 2px solid #555;
-    padding: 15px 20px;
-    border-radius: 8px;
+/* Quando NON parlano, spariscono scivolando lateralmente */
+.vn-char.left.inactive {
+    transform: translateX(-150px) scale(0.9);
+    opacity: 0;
+}
+.vn-char.right.inactive {
+    transform: translateX(150px) scale(0.9);
+    opacity: 0;
+}
+
+/* BOX DIALOGO CHE SI SPOSTA */
+.vn-dialogue-box {
+    position: absolute;
+    bottom: 5%;
+    width: 65%;
+    background: rgba(15, 15, 20, 0.95);
+    border: 3px solid #dfb15b;
+    border-radius: 12px;
+    padding: 35px 40px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.9);
+    z-index: 20;
     cursor: pointer;
-    font-weight: bold;
-    font-size: 1.1em;
-    background-color: #222;
-    transition: 0.3s;
-    width: 150px;
+    min-height: 180px;
+    transition: all 0.5s ease-in-out; /* Effetto fluido per lo spostamento */
 }
 
-.char-card:hover {
-    background-color: #444;
+/* Posizione quando parla quello di sinistra */
+.vn-dialogue-box.align-left {
+    left: 5%;
+    border-left: 10px solid #dfb15b;
 }
 
-.char-card.selected {
-    border-color: #ffaa00;
-    background-color: rgba(255, 170, 0, 0.2);
-    color: #ffaa00;
-    box-shadow: 0 0 10px #ffaa00;
+/* Posizione quando parla quello di destra */
+.vn-dialogue-box.align-right {
+    left: 30%; /* Scivola verso destra (lascia il 30% a sinistra e il 5% a destra) */
+    border-right: 10px solid #dfb15b;
 }
 
-#selection-counter {
-    font-size: 1.3em;
-    font-weight: bold;
-    margin: 20px 0;
-}
-
-/* Pulsanti e Input */
-button {
-    background-color: #2c3e50;
-    color: white;
-    border: 2px solid #e5c07b;
-    padding: 15px 30px;
-    font-size: 1.2em;
-    font-family: 'Cinzel', serif;
-    cursor: pointer;
-    border-radius: 8px;
-    transition: 0.3s;
-    margin: 10px;
-}
-
-button:hover {
-    background-color: #e5c07b;
-    color: black;
-}
-
-button.clue-btn {
-    background-color: #1b4d3e; /* Verde scuro elfico */
-    border-color: #4CAF50;
-    font-size: 1em;
-}
-button.clue-btn:hover {
-    background-color: #4CAF50;
-}
-
-input {
-    padding: 15px;
-    font-size: 1.2em;
-    text-align: center;
-    font-family: 'Cinzel', serif;
-    border: 2px solid #555;
-    background: #111;
-    color: #e5c07b;
-    margin-bottom: 20px;
-    width: 80%;
+/* NOME DI CHI PARLA */
+.vn-speaker {
+    position: absolute;
+    top: -25px;
+    background: #dfb15b;
+    color: #000;
+    font-family: 'Impact', sans-serif;
+    padding: 5px 25px;
+    font-size: 1.5rem;
     border-radius: 5px;
+    text-transform: uppercase;
+    box-shadow: 2px 2px 0 #fff;
+    letter-spacing: 2px;
+    transition: all 0.5s ease-in-out;
 }
 
-/* Box degli Indizi */
-.clue-box {
-    background-color: rgba(229, 192, 123, 0.1);
-    border: 1px dashed #e5c07b;
-    padding: 15px;
-    margin: 15px auto;
-    width: 85%;
-    border-radius: 5px;
-    color: #f2e2b3;
-    font-size: 1.1em;
-    text-align: left;
+/* Il nome si sposta in base a chi parla */
+.vn-dialogue-box.align-left .vn-speaker {
+    left: 40px;
 }
-.clue-box ul {
+.vn-dialogue-box.align-right .vn-speaker {
+    left: calc(100% - 200px); /* Si sposta sul lato destro del box */
+}
+
+.vn-text {
+    font-size: 1.8rem;
+    color: #f4edd1;
+    line-height: 1.5;
     margin-top: 10px;
-}
-.clue-box li {
-    margin-bottom: 8px;
+    text-shadow: 2px 2px 4px #000;
 }
 
-.gollum-riddles label {
-    display: block;
-    margin-top: 15px;
-    font-size: 1em;
-    color: #ddd;
-    text-align: left;
-    width: 80%;
-    margin-left: auto;
-    margin-right: auto;
+.vn-prompt {
+    position: absolute;
+    bottom: 15px;
+    right: 25px;
+    font-size: 1rem;
+    color: #dfb15b;
+    animation: blink 1.5s infinite;
 }
 
-.hidden {
-    display: none !important;
-}
-.active {
-    display: block;
-}
-
-.error {
-    color: #ff4d4d;
-    font-weight: bold;
-    font-size: 1.2em;
-    margin-top: 20px;
-    background: rgba(255, 0, 0, 0.1);
-    padding: 10px;
-    border-radius: 5px;
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
 }

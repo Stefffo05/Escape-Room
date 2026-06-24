@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scegli il tuo Eroe</title>
+    <!-- Richiama la grafica dal file esterno -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="body-selezione">
+
+    <div class="title-container">
+        <h1>Assegna le Squadre</h1>
+    </div>
+
+    <div class="game-container">
+        <!-- BOX ANTEPRIMA GRANDE -->
+        <div class="preview-box" id="previewBox">
+            <div class="preview-placeholder">?</div>
+            <div class="preview-img" id="previewImg"></div>
+            <div class="preview-overlay"></div>
+            <div class="preview-details">
+                <div class="preview-role" id="previewRole">Seleziona</div>
+                <div class="preview-name" id="previewName">Un Eroe</div>
+            </div>
+        </div>
+
+        <!-- GRIGLIA ANIMATORI -->
+        <div class="character-menu">
+            <div class="char-slot" data-index="0" data-role="Aragorn" data-name="Alice" onclick="clickSlot(this)" onmouseenter="mouseFocus(0)" onmouseleave="mouseLeave(0)">
+                <div class="faction-badge"></div>
+                <div class="char-photo" style="background-image: url('images/alice.png');"></div>
+                <div class="char-overlay"></div>
+                <div class="char-role">Aragorn</div>
+                <div class="char-name">Alice</div>
+            </div>
+
+            <div class="char-slot" data-index="1" data-role="Legolas" data-name="Viola" onclick="clickSlot(this)" onmouseenter="mouseFocus(1)" onmouseleave="mouseLeave(1)">
+                <div class="faction-badge"></div>
+                <div class="char-photo" style="background-image: url('images/viola.png');"></div>
+                <div class="char-overlay"></div>
+                <div class="char-role">Legolas</div>
+                <div class="char-name">Viola</div>
+            </div>
+
+            <div class="char-slot" data-index="2" data-role="Gimli" data-name="DonFra" onclick="clickSlot(this)" onmouseenter="mouseFocus(2)" onmouseleave="mouseLeave(2)">
+                <div class="faction-badge"></div>
+                <div class="char-photo" style="background-image: url('images/donfra.png');"></div>
+                <div class="char-overlay"></div>
+                <div class="char-role">Gimli</div>
+                <div class="char-name">DonFra</div>
+            </div>
+
+            <div class="char-slot" data-index="3" data-role="Frodo" data-name="Davide" onclick="clickSlot(this)" onmouseenter="mouseFocus(3)" onmouseleave="mouseLeave(3)">
+                <div class="faction-badge"></div>
+                <div class="char-photo" style="background-image: url('images/davide.png');"></div>
+                <div class="char-overlay"></div>
+                <div class="char-role">Frodo</div>
+                <div class="char-name">Davide</div>
+            </div>
+
+            <div class="char-slot" data-index="4" data-role="Boromir" data-name="Fabio" onclick="clickSlot(this)" onmouseenter="mouseFocus(4)" onmouseleave="mouseLeave(4)">
+                <div class="faction-badge"></div>
+                <div class="char-photo" style="background-image: url('images/fabio.png');"></div>
+                <div class="char-overlay"></div>
+                <div class="char-role">Boromir</div>
+                <div class="char-name">Fabio</div>
+            </div>
+
+            <div class="char-slot" data-index="5" data-role="Gandalf" data-name="Agnese" onclick="clickSlot(this)" onmouseenter="mouseFocus(5)" onmouseleave="mouseLeave(5)">
+                <div class="faction-badge"></div>
+                <div class="char-photo" style="background-image: url('images/agnese.png');"></div>
+                <div class="char-overlay"></div>
+                <div class="char-role">Gandalf</div>
+                <div class="char-name">Agnese</div>
+            </div>
+
+            <div class="char-slot" data-index="6" data-role="Saruman" data-name="Ludo" onclick="clickSlot(this)" onmouseenter="mouseFocus(6)" onmouseleave="mouseLeave(6)">
+                <div class="faction-badge"></div>
+                <div class="char-photo" style="background-image: url('images/ludo.png');"></div>
+                <div class="char-overlay"></div>
+                <div class="char-role">Saruman</div>
+                <div class="char-name">Ludo</div>
+            </div>
+
+            <div class="char-slot" data-index="7" data-role="Sam" data-name="Anna" onclick="clickSlot(this)" onmouseenter="mouseFocus(7)" onmouseleave="mouseLeave(7)">
+                <div class="faction-badge"></div>
+                <div class="char-photo" style="background-image: url('images/anna.png');"></div>
+                <div class="char-overlay"></div>
+                <div class="char-role">Sam</div>
+                <div class="char-name">Anna</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANNELLO FAZIONI -->
+    <div class="faction-panel" id="factionMenu">
+        <h2>Fazione:</h2>
+        <button class="faction-btn" onclick="assignFaction('Uomini')">Uomini</button>
+        <button class="faction-btn" onclick="assignFaction('Elfi')">Elfi</button>
+        <button class="faction-btn" onclick="assignFaction('Nani')">Nani</button>
+        <button class="faction-btn" onclick="assignFaction('Hobbit')">Hobbit</button>
+    </div>
+
+    <!-- Tasto per passare al gioco -->
+    <a href="storia.html" class="btn-confirm" id="confirm-btn">Conferma Squadra</a>
+
+    <!-- Richiama la logica dal file esterno -->
+    <script src="script.js"></script>
+
+</body>
+</html>

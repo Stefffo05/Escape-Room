@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dialogo della Compagnia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="body-dialogo">
+
+    <div class="vn-scene">
+        <div id="char-left" class="vn-char left inactive">
+            <div class="char-img" id="img-left"></div>
+        </div>
+
+        <div id="char-right" class="vn-char right inactive">
+            <div class="char-img" id="img-right"></div>
+        </div>
+
+        <div class="vn-dialogue-box align-left" id="dialogue-box" onclick="avanzaDialogo()">
+            <div class="vn-speaker" id="speaker-name">Nome</div>
+            <div class="vn-text" id="dialogue-text">...</div>
+            <div class="vn-prompt">Clicca per continuare ▼</div>
+        </div>
+    </div>
+
+    <a href="gioco.html" id="btn-to-game" class="btn-confirm" style="display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 50;">Inizia l'Escape Room</a>
+
+    <script src="script.js"></script>
+</body>
+</html>

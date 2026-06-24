@@ -3,124 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Escape Room: Il Signore degli Anelli</title>
+    <title>Escape Room: Il Destino dell'Anello</title>
+    <!-- Importiamo lo stile e il JS esterni -->
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="body-intro">
 
-    <div id="game-container">
-        
-        <!-- SCHERMATA INIZIALE: Selezione Personaggi -->
-        <div id="selection-screen" class="level active">
-            <h1>La Formazione della Compagnia</h1>
-            <p class="story">Benvenuti nella Terra di Mezzo. L'Oscuro Signore Sauron sta radunando le sue forze. Prima di partire per questa pericolosa missione verso il Monte Fato, le 4 squadre devono scegliere il proprio rappresentante. Scegliete 4 eroi per formare la vostra Compagnia (Cliccate sui nomi).</p>
-            
-            <div class="character-grid">
-                <div class="char-card" onclick="toggleCharacter(this, 'Frodo')">Frodo Baggins</div>
-                <div class="char-card" onclick="toggleCharacter(this, 'Gandalf')">Gandalf il Grigio</div>
-                <div class="char-card" onclick="toggleCharacter(this, 'Aragorn')">Aragorn</div>
-                <div class="char-card" onclick="toggleCharacter(this, 'Legolas')">Legolas</div>
-                <div class="char-card" onclick="toggleCharacter(this, 'Gimli')">Gimli</div>
-                <div class="char-card" onclick="toggleCharacter(this, 'Samvise')">Samvise Gamgee</div>
-                <div class="char-card" onclick="toggleCharacter(this, 'Gollum')">Gollum / Smeagol</div>
-                <div class="char-card" onclick="toggleCharacter(this, 'Arwen')">Arwen</div>
-            </div>
-            
-            <p id="selection-counter">Eroi selezionati: <span id="count">0</span>/4</p>
-            <button id="start-btn" class="hidden" onclick="startGame()">Inizia l'Avventura!</button>
+    <h1 class="main-title">Il Destino della Terra di Mezzo</h1>
+
+    <div class="intro-container">
+        <div class="intro-text">
+            <p>Il crepuscolo sta calando sul mondo degli Uomini e i fuochi di Mordor tornano a divampare. Un potere antico e spietato reclama la sua eredità, inciso a fuoco sul metallo dorato:</p>
+
+            <span class="ring-inscription">
+                "Un Anello per domarli, Un Anello per trovarli,<br>
+                Un Anello per ghermirli e nel buio incatenarli."
+            </span>
+
+            <p>La Compagnia è frammentata, e l'ultima speranza di salvezza è rimasta nelle vostre mani. Siete stati radunati per compiere un'impresa oltre ogni limite: violare il santuario dell'Oscuro Signore e distruggere l'artefatto prima che il suo legame diventi indissolubile. Il tempo stringe, le ombre si muovono e avete solo <span class="highlight">60 minuti</span> prima che il male trionfi per sempre.</p>
         </div>
 
-        <!-- LIVELLO 1: Le Porte di Durin -->
-        <div id="level-1" class="level hidden">
-            <h1>Capitolo I: Le Porte di Moria</h1>
-            <p class="story">Dopo giorni di cammino estenuante, la Compagnia giunge davanti a un'imponente parete di roccia. Siete bloccati. Ma alla luce della luna, delle linee argentate iniziano a brillare sulla pietra, rivelando un'enorme porta. Serve una parola magica per aprirla.</p>
-            
-            <button class="clue-btn" onclick="toggleClue('clue-1')">🔍 Esamina l'iscrizione sulla porta</button>
-            <div id="clue-1" class="clue-box hidden">
-                <p>L'iscrizione elfica dice: "Dite la parola elfica per AMICO ed entrate".</p>
-                <p>Sotto, qualcuno ha inciso delle lettere scompigliate: <strong>L - E - N - M - O - L</strong>. <br>Riordinate le lettere per trovare la parola esatta.</p>
-            </div>
-            
-            <div class="input-section">
-                <input type="text" id="moria-password" placeholder="Inserisci la parola magica...">
-                <button onclick="checkMoria()">Parla e Sblocca</button>
-            </div>
-            <p id="moria-error" class="error hidden">La porta non si muove. L'acqua del lago dietro di voi inizia a ribollire preoccupantemente...</p>
-        </div>
-
-        <!-- LIVELLO 2: Le Miniere Oscure -->
-        <div id="level-2" class="level hidden">
-            <h1>Capitolo II: Il Labirinto Oscuro</h1>
-            <p class="story">La porta di pietra si apre con un boato sordo. Siete nelle Miniere di Moria. L'aria è gelida e c'è puzza di orchi. Camminando nel buio, arrivate a un bivio con tre tunnel differenti. Da lontano si sentono dei tamburi: "DUM... DUM...". Dovete sbrigarvi a scegliere la via giusta o vi troveranno!</p>
-            
-            <button class="clue-btn" onclick="toggleClue('clue-2')">🔍 Cerca tracce per terra</button>
-            <div id="clue-2" class="clue-box hidden">
-                <p>Trovate un vecchio diario di un nano. C'è scritto: <em>"La via sicura non odora di morte, né luccica di finta ricchezza. La vera via per il cuore della montagna è segnata dal duro lavoro del fabbro."</em></p>
-            </div>
-            
-            <div class="doors">
-                <button class="door-btn" onclick="chooseDoor(1)">Tunnel 1: Simbolo del Teschio</button>
-                <button class="door-btn" onclick="chooseDoor(2)">Tunnel 2: Simbolo di Martello e Incudine</button>
-                <button class="door-btn" onclick="chooseDoor(3)">Tunnel 3: Simbolo del Diamante Dorato</button>
-            </div>
-            <p id="door-error" class="error hidden">SCELTA SBAGLIATA! I tamburi sono fortissimi! La strada è crollata. PENALITÀ: Ogni squadra deve fare 10 salti sul posto per scappare dalla frana prima di riprovare!</p>
-        </div>
-
-        <!-- LIVELLO 3: Gli Indovinelli di Gollum -->
-        <div id="level-3" class="level hidden">
-            <h1>Capitolo III: L'Oscurità Profonda</h1>
-            <p class="story">Siete sfuggiti agli orchi, ma siete caduti in una caverna profonda e umida. Due enormi occhi pallidi vi fissano nell'oscurità. È Gollum! Vi blocca il passaggio e sibila: "Non passerete! A meno che... non giochiate al gioco degli indovinelli con noi, tesoro mio!".</p>
-            <p class="story">Ogni squadra deve risolvere uno degli indovinelli di Gollum.</p>
-
-            <div class="input-section gollum-riddles">
-                <label>Squadra 1 - Radici invisibili ha, più in alto degli alberi sta, su nel cielo si leva e mai non cresce. Cos'è?</label>
-                <input type="text" id="gollum-1" placeholder="Risposta Squadra 1...">
-                
-                <label>Squadra 2 - Scatola senza cerniere, chiave o coperchio, eppure nasconde un dorato tesoro. Cos'è?</label>
-                <input type="text" id="gollum-2" placeholder="Risposta Squadra 2...">
-                
-                <label>Squadra 3 - Nessuna voce, ma piange; nessuna ala, ma vola; nessun dente, ma morde. Cos'è?</label>
-                <input type="text" id="gollum-3" placeholder="Risposta Squadra 3...">
-                
-                <label>Squadra 4 - Divora ogni cosa: uccelli, bestie, alberi, fiori; mastica il ferro, morde l'acciaio; uccide i re, distrugge le città. Cos'è?</label>
-                <input type="text" id="gollum-4" placeholder="Risposta Squadra 4...">
-                
-                <button onclick="checkGollum()">Rispondi a Gollum</button>
-            </div>
-            <p id="gollum-error" class="error hidden">Gollum urla: "SBAGLIATO! Falsi! Ladri! Riprova!"</p>
-        </div>
-
-        <!-- LIVELLO 4: Il Monte Fato -->
-        <div id="level-4" class="level hidden">
-            <h1>Capitolo Finale: Le Fiamme del Monte Fato</h1>
-            <p class="story">Siete finalmente arrivati. Il calore della lava vi brucia la pelle. L'Anello è pesante come un macigno. Ma l'ingresso al cratere vulcanico è sigillato da una magia oscura di Sauron. Serve un codice di 4 cifre per disattivare lo scudo e gettare l'Anello!</p>
-            
-            <button class="clue-btn" onclick="toggleClue('clue-4')">🔍 Ricorda il tuo viaggio (Indizio Finale)</button>
-            <div id="clue-4" class="clue-box hidden">
-                <p>Le risposte sono nascoste nel percorso che avete appena fatto. Componete il codice unendo questi 4 numeri:</p>
-                <ul>
-                    <li>1° cifra: Quante lettere componevano la parola magica per entrare a Moria?</li>
-                    <li>2° cifra: Quale numero di Tunnel avete scelto per scampare agli Orchi?</li>
-                    <li>3° cifra: Quanti indovinelli vi ha fatto Gollum nella caverna?</li>
-                    <li>4° cifra: Quanti eroi formano originariamente la Compagnia dell'Anello nei libri/film?</li>
-                </ul>
-            </div>
-            
-            <div class="input-section">
-                <input type="number" id="final-code" placeholder="Codice a 4 cifre...">
-                <button onclick="checkFinal()">GETTA L'ANELLO!</button>
-            </div>
-            <p id="final-error" class="error hidden">Lo scudo respinge la magia! L'Occhio di Sauron vi sta cercando! Ricalcolate i numeri!</p>
-        </div>
-
-        <!-- VITTORIA -->
-        <div id="level-win" class="level hidden">
-            <h1>L'ANELLO È DISTRUTTO!</h1>
-            <p class="story">Il codice funziona! Lo scudo magico crolla. Frodo lancia l'Anello nel fuoco. Una scossa di terremoto fa crollare la torre di Sauron e la Terra di Mezzo è finalmente libera dal male. Complimenti ragazzi, avete vinto l'Escape Room!</p>
-            <h2 style="color: white; margin-top: 40px;">IL GIOCO E' FINITO</h2>
-        </div>
-
+        <a href="selezione.html" class="btn-start">Accetta la Missione</a>
     </div>
 
     <script src="script.js"></script>
